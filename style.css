@@ -1,0 +1,76 @@
+/* ===== COLORES (Pantone aproximado) Y TIPOGRAFÍA: cambiá todo desde acá ===== */
+:root {
+  --blanco: #F4F7FB;     /* Bright White 11-0601 TCX */
+  --amarillo: #F5D000;   /* Empire Yellow 14-0756 TCX */
+  --noche: #012169;      /* Pantone 280 C */
+  --klein: #0033A0;      /* Pantone 286 C */
+  --texto: #0f1b3d;
+  --titulos: "Playfair Display", Georgia, serif;
+  --fuente: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--fuente); color: var(--texto); background: var(--blanco); line-height: 1.65; }
+h1, h2, h3 { font-family: var(--titulos); line-height: 1.2; }
+a { color: var(--klein); }
+.contenedor { max-width: 920px; margin: 0 auto; padding: 2.25rem 1.25rem; }
+
+/* Encabezado y menú */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .5rem 1.5rem; padding: 1rem 1.25rem; background: var(--noche); border-bottom: 4px solid var(--amarillo); }
+.brand { color: #fff; font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.site-header nav a { color: #fff; text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { border-bottom-color: var(--amarillo); }
+
+/* Bandas de color: cada página usa una distinta */
+.banda { color: #fff; }
+.banda .contenedor { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+.banda h1 { margin: 0 0 .4rem; font-size: clamp(2rem, 6vw, 2.8rem); }
+.banda p { margin: 0; max-width: 60ch; }
+.banda-noche { background: var(--noche); }
+.banda-klein { background: var(--klein); }
+.banda-amarillo { background: var(--amarillo); color: var(--noche); }
+.hero .contenedor { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+.hero h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); }
+.lema { font-family: var(--titulos); font-size: 1.35rem; font-style: italic; color: var(--amarillo); margin-bottom: .75rem !important; }
+
+/* Botones */
+.botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.4rem; border-radius: 6px; border: 2px solid var(--amarillo);
+  background: var(--amarillo); color: var(--noche); font: 600 1rem var(--fuente); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #fff; border-color: #fff; }
+.btn-sec { background: transparent; color: #fff; border-color: #fff; }
+.btn-sec:hover { background: #fff; color: var(--noche); }
+.wa { flex: none; }
+
+/* Contenido */
+.grilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; margin: 1rem 0; }
+.tarjeta { background: #fff; padding: 1.2rem; border-radius: 8px; border: 1px solid #d5dcec; border-top: 5px solid var(--klein); }
+.tarjeta:nth-child(even) { border-top-color: var(--amarillo); }
+.tarjeta h2, .tarjeta h3 { margin-top: 0; font-size: 1.25rem; color: var(--noche); }
+.tarjeta ul { padding-left: 1.1rem; margin: 0; }
+.nota { background: #fff; border-left: 5px solid var(--amarillo); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+.nota h2 { margin: 0; font-size: 1.3rem; }
+.fecha { color: #5a6685; font-size: .9rem; margin: .2rem 0; }
+dt { font-family: var(--titulos); font-weight: 700; font-size: 1.15rem; margin-top: 1.2rem; color: var(--noche); }
+dd { margin: .2rem 0 0; padding-left: .9rem; border-left: 3px solid var(--amarillo); }
+
+/* Banda final con botón a Contacto */
+.cta-final { background: var(--noche); color: #fff; text-align: center; }
+.cta-final h2 { margin: 0 0 .3rem; }
+.cta-final p { margin: 0 0 1.2rem; }
+
+/* Formulario */
+.dos-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; }
+@media (max-width: 720px) { .dos-col { grid-template-columns: 1fr; } }
+form label { display: block; font-weight: 600; margin-bottom: 1rem; }
+input, select, textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem .75rem; font: 400 1rem var(--fuente);
+  color: var(--texto); background: #fff; border: 2px solid #b8c3dd; border-radius: 6px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--klein); box-shadow: 0 0 0 3px rgba(245, 208, 0, .6); }
+aside ul { list-style: none; padding: 0; } aside li { margin-bottom: 1rem; }
+#estado { font-weight: 600; margin-top: .75rem; min-height: 1.5rem; }
+
+/* Pie */
+.site-footer { text-align: center; padding: 1.5rem 1rem; background: var(--noche); color: #fff; font-size: .9rem; border-top: 4px solid var(--amarillo); }
+.site-footer p { margin: .2rem 0; } .site-footer a { color: var(--amarillo); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
